@@ -93,6 +93,11 @@ def test_single_dna_const_run(
         run_main, "get_git_commit_hash_and_log", lambda *a, **k: ("abcd", "abcd")
     )
 
+    samples = get_run_config_paths.samples
+    samples.write_text(
+        samples.read_text().replace("[s_proband]\nsex = M", "[s_proband]\nsex = F")
+    )
+
     parser = argparse.ArgumentParser()
     run_main.add_arguments(parser)
     args = parser.parse_args(
@@ -143,7 +148,7 @@ def test_single_dna_const_run(
         row = rows[0]
         assert row["id"] == "s_proband"
         assert row["type"] == "proband"
-        assert row["sex"] == "M"
+        assert row["sex"] == "F"
         assert row["assay"] == "dev"
         assert row["diagnosis"] == "itchy_nose"
         assert row["group"] == run_label
@@ -168,6 +173,10 @@ def test_single_rna_const_run(
         run_main, "get_git_commit_hash_and_log", lambda *a, **k: ("abcd", "abcd")
     )
 
+    samples = get_run_config_paths.samples
+    samples.write_text(
+        samples.read_text().replace("[s_rna]\nsex = M", "[s_rna]\nsex = F")
+    )
     run_config = RunConfig(
         LOG,
         "rna_single_const",
@@ -222,7 +231,7 @@ def test_single_rna_const_run(
         assert str(row["fastq_1"]) == str(paths.rna.fq_fw)
         assert str(row["fastq_2"]) == str(paths.rna.fq_rv)
         assert row["strandedness"] == "reverse"
-        assert row["sex"] == "M"
+        assert row["sex"] == "F"
         assert row["phenotype"] == "2"
 
 
