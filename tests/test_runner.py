@@ -89,19 +89,13 @@ def test_single_dna_const_run(
     monkeypatch.setattr(
         run_main, "start_run", lambda command, _: launch_commands.append(command)
     )
+    monkeypatch.setattr(
+        run_main, "get_git_commit_hash_and_log", lambda *a, **k: ("abcd", "abcd")
+    )
 
     samples = get_run_config_paths.samples
     samples.write_text(
         samples.read_text().replace("[s_proband]\nsex = M", "[s_proband]\nsex = F")
-    )
-    run_config = RunConfig(
-        LOG,
-        "dna_single_const",
-        get_run_config_paths.run_profile,
-        get_run_config_paths.pipeline_settings,
-        get_run_config_paths.samples,
-    monkeypatch.setattr(
-        run_main, "get_git_commit_hash_and_log", lambda *a, **k: ("abcd", "abcd")
     )
 
     parser = argparse.ArgumentParser()
